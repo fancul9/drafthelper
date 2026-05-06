@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dota 2 Captains Mode Draft Helper</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Dota 2 Draft Helper</p>
+        <h1>Captains Mode</h1>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="workspace">
+        <section class="status-strip">
+          <article class="timer-card timer-card--current">
+            <span class="timer-card__label">Current action</span>
+            <strong id="currentActionLabel">Radiant ban</strong>
+            <span id="currentActionHint" class="timer-card__hint">Opening ban phase</span>
+          </article>
+          <article class="timer-card timer-card--main">
+            <span class="timer-card__label">Main clock</span>
+            <strong id="mainClock">00:15</strong>
+            <span id="clockModeLabel" class="timer-card__hint">Main time</span>
+          </article>
+          <article class="timer-card timer-card--radiant">
+            <span class="timer-card__label">Radiant reserve</span>
+            <strong id="radiantReserve">02:10</strong>
+            <span class="timer-card__hint">Shared bonus time</span>
+          </article>
+          <article class="timer-card timer-card--dire">
+            <span class="timer-card__label">Dire reserve</span>
+            <strong id="direReserve">02:10</strong>
+            <span class="timer-card__hint">Shared bonus time</span>
+          </article>
+        </section>
+
+        <section class="pool-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Hero pool</p>
+              <h2>Heroes</h2>
+            </div>
+            <div class="pool-tools">
+              <div class="actions">
+                <button id="pauseBtn" class="ghost-button" type="button">Pause</button>
+                <button id="undoBtn" class="ghost-button" type="button">Undo</button>
+                <button id="resetBtn" class="ghost-button" type="button">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="heroGroups" class="hero-groups" aria-live="polite"></div>
+        </section>
+      </section>
+
+      <aside class="sidebar">
+        <section class="draft-panel">
+          <div class="draft-panel__head">
+            <span class="draft-panel__team draft-panel__team--radiant">Сяйво</span>
+            <span class="draft-panel__team draft-panel__team--dire">Пітьма</span>
+          </div>
+
+          <div id="draftLadder" class="draft-ladder" aria-live="polite"></div>
+
+          <div class="draft-panel__footer">
+            <div class="draft-selected">
+              <div id="selectedHeroPreview" class="draft-selected__preview"></div>
+              <div class="draft-selected__body">
+                <span id="selectedHeroState" class="draft-selected__state">Choose a hero</span>
+                <strong id="selectedHeroName" class="draft-selected__name">No hero selected</strong>
+                <span id="selectedHeroMeta" class="draft-selected__meta">Виберіть героя зліва, потім підтвердіть хід тут.</span>
+              </div>
+            </div>
+            <button id="confirmActionBtn" class="draft-confirm" type="button">Confirm action</button>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
